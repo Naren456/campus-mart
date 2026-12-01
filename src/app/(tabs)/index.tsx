@@ -1,13 +1,29 @@
+import { useState } from "react";
 import {
   SafeAreaView,
   ScrollView,
   StyleSheet,
   Text,
   TextInput,
+  TouchableOpacity,
   View,
+  Alert,
 } from "react-native";
+import { useWindowDimensions } from "react-native";
+import { CATEGORIES } from "@/data/categories";
+import CategoryCard from "@/components/CategoryCard";
 
 export default function Home() {
+  const [searchQuery, setSearchQuery] = useState("");
+  const { width } = useWindowDimensions();
+
+  const columns = width >= 600 ? 3 : 2;
+  const cardWidth = (width - 32 - (columns - 1) * 12) / columns;
+
+  const handleClear = () => {
+    setSearchQuery("");
+  };
+
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
@@ -20,11 +36,29 @@ export default function Home() {
       </View>
 
       <View style={styles.searchArea}>
-        <TextInput
-          style={styles.input}
-          placeholder="Search stationery, snacks, study gear…"
-          placeholderTextColor="#9A95A8"
-        />
+        <View style={styles.inputRow}>
+          <TextInput
+            style={styles.input}
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+            placeholder="Search stationery, snacks, study gear…"
+            placeholderTextColor="#9A95A8"
+          />
+          {searchQuery.trim().length > 0 ? (
+            <TouchableOpacity
+              style={styles.clearButton}
+              onPress={handleClear}
+              accessibilityLabel="Clear search"
+            >
+              <Text style={styles.clearText}>×</Text>
+            </TouchableOpacity>
+          ) : null}
+        </View>
+        {searchQuery.trim().length > 0 ? (
+          <Text style={styles.preview}>
+            Searching for: “{searchQuery}”
+          </Text>
+        ) : null}
       </View>
 
       <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollContent}>
@@ -34,6 +68,18 @@ export default function Home() {
             Explore campus essentials — from notebooks and pens to snacks and
             water bottles.
           </Text>
+          <View style={styles.grid}>
+            {CATEGORIES.map((category) => (
+              <CategoryCard
+                key={category.id}
+                category={category}
+                width={cardWidth}
+                onPress={(selected) => {
+                  Alert.alert(`Category: ${selected.name}`);
+                }}
+              />
+            ))}
+          </View>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -85,7 +131,14 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
 
+  inputRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
+
   input: {
+    flex: 1,
     backgroundColor: "#FFFFFF",
     borderWidth: 1,
     borderColor: "#E4DFF7",
@@ -94,6 +147,21 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     fontSize: 15,
     color: "#1F1B33",
+  },
+
+  clearButton: {
+    padding: 6,
+  },
+
+  clearText: {
+    fontSize: 22,
+    color: "#5B21B6",
+  },
+
+  preview: {
+    marginTop: 6,
+    fontSize: 14,
+    color: "#6B657C",
   },
 
   scrollView: {
@@ -120,5 +188,12 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: "#6B657C",
     lineHeight: 20,
+    marginBottom: 14,
+  },
+
+  grid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 12,
   },
 });
