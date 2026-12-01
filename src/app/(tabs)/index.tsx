@@ -7,13 +7,14 @@ import {
   TextInput,
   TouchableOpacity,
   View,
-  Alert,
 } from "react-native";
 import { useWindowDimensions } from "react-native";
 import { CATEGORIES } from "@/data/categories";
 import CategoryCard from "@/components/CategoryCard";
+import { useRouter } from "expo-router";
 
 export default function Home() {
+  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const { width } = useWindowDimensions();
 
@@ -75,7 +76,10 @@ export default function Home() {
                 category={category}
                 width={cardWidth}
                 onPress={(selected) => {
-                  Alert.alert(`Category: ${selected.name}`);
+                  router.push({
+                    pathname: "/category/[id]",
+                    params: { id: selected.id },
+                  });
                 }}
               />
             ))}
