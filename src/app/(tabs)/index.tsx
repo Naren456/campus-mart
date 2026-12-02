@@ -7,8 +7,10 @@ import {
   useWindowDimensions,
   View,
 } from "react-native";
+
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
+import { Image } from "expo-image";
 
 import HomeHeader from "@/components/home/HomeHeader";
 import HomeHero from "@/components/home/HomeHero";
@@ -46,50 +48,63 @@ export default function Home() {
   };
 
   return (
-    <SafeAreaView
-      style={styles.container}
-      edges={["top"]}
-    >
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}
-        keyboardShouldPersistTaps="handled"
-      >
-        {/* HEADER */}
-        <HomeHeader />
+    <View style={styles.container}>
+      {/* Background image */}
+      <Image
+        source={require("@/assets/backgrounds/home_bg.png")}
+        style={StyleSheet.absoluteFill}
+        contentFit="cover"
+        cachePolicy="memory-disk"
+      />
 
-        {/* HERO */}
-        <HomeHero />
+      {/* White overlay to lighten background */}
+      <View
+        pointerEvents="none"
+        style={styles.lightOverlay}
+      />
 
-        {/* SEARCH */}
-        <SearchBar
-          value={searchQuery}
-          onChangeText={setSearchQuery}
-        />
+      <SafeAreaView style={styles.safeArea} edges={["top"]}>
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.scrollContent}
+          keyboardShouldPersistTaps="handled"
+        >
+          {/* HEADER */}
+          <HomeHeader />
 
-        {/* SEARCH PREVIEW */}
-        {searchQuery.trim().length > 0 && (
-          <View style={styles.searchPreview}>
-            <Text style={styles.searchPreviewText}>
-              Searching for: {searchQuery}
-            </Text>
-          </View>
-        )}
+          {/* HERO */}
+          <HomeHero />
 
-        {/* PROMOTIONS */}
-        {searchQuery.trim().length === 0 && (
-          <PromoCarousel />
-        )}
+          {/* SEARCH */}
+          <SearchBar
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+          />
 
-        {/* CATEGORIES */}
-        <CategorySection
-          categories={CATEGORIES}
-          cardWidth={cardWidth}
-          onSeeAll={handleSeeAll}
-          onCategoryPress={handleCategoryPress}
-        />
-      </ScrollView>
-    </SafeAreaView>
+          {/* SEARCH PREVIEW */}
+          {searchQuery.trim().length > 0 && (
+            <View style={styles.searchPreview}>
+              <Text style={styles.searchPreviewText}>
+                Searching for: {searchQuery}
+              </Text>
+            </View>
+          )}
+
+          {/* PROMOTIONS */}
+          {searchQuery.trim().length === 0 && (
+            <PromoCarousel />
+          )}
+
+          {/* CATEGORIES */}
+          <CategorySection
+            categories={CATEGORIES}
+            cardWidth={cardWidth}
+            onSeeAll={handleSeeAll}
+            onCategoryPress={handleCategoryPress}
+          />
+        </ScrollView>
+      </SafeAreaView>
+    </View>
   );
 }
 
@@ -98,14 +113,26 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: COLORS.background,
   },
+
+  lightOverlay: {
+    ...StyleSheet.absoluteFill,
+    backgroundColor: "rgba(255, 255, 255,0.4)"
+  },
+
+  safeArea: {
+    flex: 1,
+  },
+
   scrollContent: {
     paddingBottom: 115,
   },
+
   searchPreview: {
     marginHorizontal: 16,
     marginTop: 4,
     marginBottom: 8,
   },
+
   searchPreviewText: {
     fontFamily: FONTS.medium,
     fontSize: FONT_SIZE.sm,

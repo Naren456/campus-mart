@@ -1,6 +1,7 @@
-
 import { Tabs } from "expo-router";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
+
+const PURPLE = "#6D28D9";
 
 export default function TabsLayout() {
   return (
@@ -9,42 +10,40 @@ export default function TabsLayout() {
         headerShown: false,
         tabBarShowLabel: true,
 
-        tabBarActiveTintColor: "#5B21B6",
-        tabBarInactiveTintColor: "#777080",
+        tabBarActiveTintColor: PURPLE,
+        tabBarInactiveTintColor: "#9993A5",
 
         tabBarStyle: {
           position: "absolute",
-          bottom: 0,
-          left: 0,
-          right: 0,
+          // bottom: 20,
+            width: "90%",
+            left: "6%",
+          
 
-          height: 65,
-          backgroundColor: "#FFFFFF",
-
-          borderTopWidth: 1,
-          borderTopColor: "#F0ECF6",
-
-          paddingTop: 5,
-          paddingBottom: 5,
+          height: 76,
+          backgroundColor: "rgba(255,255,255,0.98)",
+          borderRadius: 40,
+          borderTopWidth: 0,
 
           elevation: 8,
-          shadowColor: "#241936",
-          shadowOffset: {
-            width: 0,
-            height: -3,
-          },
-          shadowOpacity: 0.06,
-          shadowRadius: 8,
+          shadowColor: "#37234D",
+          shadowOffset: { width: 0, height: 4 },
+          shadowOpacity: 0.12,
+          shadowRadius: 12,
+
+          paddingTop: 8,
+          paddingBottom: 7,
+          paddingHorizontal: 5,
         },
 
         tabBarLabelStyle: {
-          fontSize: 11,
-          fontWeight: "500",
+          fontSize: 10,
+          fontWeight: "600",
           marginTop: 2,
         },
 
         tabBarIconStyle: {
-          marginTop: 1,
+          marginTop: 0,
         },
 
         tabBarItemStyle: {
@@ -59,7 +58,7 @@ export default function TabsLayout() {
           tabBarIcon: ({ color, focused }) => (
             <MaterialCommunityIcons
               name={focused ? "home" : "home-outline"}
-              size={23}
+              size={22}
               color={color == null || typeof color === "number" ? undefined : color}
             />
           ),
@@ -73,7 +72,7 @@ export default function TabsLayout() {
           tabBarIcon: ({ color }) => (
             <MaterialCommunityIcons
               name="view-grid-outline"
-              size={23}
+              size={22}
               color={color == null || typeof color === "number" ? undefined : color}
             />
           ),
@@ -87,7 +86,7 @@ export default function TabsLayout() {
           tabBarIcon: ({ color }) => (
             <MaterialCommunityIcons
               name="compass-outline"
-              size={23}
+              size={22}
               color={color == null || typeof color === "number" ? undefined : color}
             />
           ),
@@ -101,7 +100,7 @@ export default function TabsLayout() {
           tabBarIcon: ({ color }) => (
             <MaterialCommunityIcons
               name="tag-outline"
-              size={23}
+              size={22}
               color={color == null || typeof color === "number" ? undefined : color}
             />
           ),
@@ -115,7 +114,7 @@ export default function TabsLayout() {
           tabBarIcon: ({ color }) => (
             <MaterialCommunityIcons
               name="account-outline"
-              size={23}
+              size={22}
               color={color == null || typeof color === "number" ? undefined : color}
             />
           ),

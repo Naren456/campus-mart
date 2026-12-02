@@ -64,7 +64,10 @@ export default function HomeHeader() {
   };
 
   useEffect(() => {
-    getCurrentLocation();
+    const init = async () => {
+      await getCurrentLocation();
+    };
+    init();
   }, []);
 
   return (
