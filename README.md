@@ -1,56 +1,118 @@
-# Welcome to your Expo app 👋
+# CampusStore
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+CampusStore is a mobile campus-essentials browsing app built with Expo + React Native (Expo Router). Students can browse categories such as Stationery, Snacks, Study Gear, Bottles, and Room Essentials, and view the products in each category.
 
-## Get started
+Theme: indigo + cream, tagline *"Ready for your next class"*, location *Greenfield University Campus*.
 
-1. Install dependencies
+This is a browsing interface only — there is no checkout, cart state, payments, authentication, or backend. Tapping ADD shows a product-specific placeholder alert ("cart is coming soon").
 
-   ```bash
-   npm install
-   ```
+## Milestones
 
-2. Start the app
+| Assignment | Tag | Focus |
+|---|---|---|
+| A1 | `assignment-1` | Static home shell: SafeAreaView, header row, search TextInput, ScrollView category section |
+| A2 | `assignment-2` | Controlled search, `Category` data model, reusable `CategoryCard`, data-driven grid, Alert on tap |
+| A3 | `assignment-3` | Root Stack + native tabs, dynamic `category/[id]` route, `router.push`, `useLocalSearchParams`, `find`, invalid-ID handling |
+| A4 | `assignment-4` | `Product` data model, `categoryId` relationship, reusable `ProductCard`, `filter`, product-specific ADD alert |
+| A5 | `assignment-5` | `FlatList` (`numColumns={2}`, `keyExtractor`, `renderItem`), `ListHeaderComponent`, `ListEmptyComponent`, distinct unknown-category view, final polish |
 
-   ```bash
-   npx expo start
-   ```
+Each tag builds on the previous one in the same repository.
 
-In the output, you'll find options to open the app in a
+## Navigation flow
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+Home  (src/app/(tabs)/index.tsx)  ── tap category card ──►  category/[id]  (src/app/category/[id].tsx)
+      │                                                            │
+      └── bottom tabs (Home / Explore)        Stack back ── returns to Home
+                                            (header title: category name)
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+- Root layout `src/app/_layout.tsx` is a Stack.
+- `src/app/(tabs)/_layout.tsx` is the native bottom tab navigator with Home and Explore tabs.
+- `category/[id]` opens inside the root Stack (pushed on top of the tabs); the header back button returns to Home.
+- Home calls `router.push({ pathname: "/category/[id]", params: { id } })` on category card press.
+- An unknown id (for example `/category/999`) shows a dedicated "Category not found" view instead of crashing.
 
-### Other setup steps
+## Folder tree
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```
+campus-mart/
+├── app.json                      # Expo config: name CampusStore, expo-router plugin
+├── package.json                  # expo, expo-router, react-native, react-native-safe-area-context, …
+├── README.md
+├── src/
+│   ├── app/
+│   │   ├── _layout.tsx           # Root Stack
+│   │   ├── (tabs)/
+│   │   │   ├── _layout.tsx       # Native bottom tabs: Home + Explore
+│   │   │   ├── index.tsx         # Home screen (search + category grid)
+│   │   │   └── explore.tsx       # Explore stub screen
+│   │   └── category/
+│   │       └── [id].tsx          # Dynamic category detail (FlatList catalog)
+│   ├── components/
+│   │   ├── CategoryCard.tsx      # category + onPress props, image with error fallback
+│   │   └── ProductCard.tsx       # product + onAdd props, ADD Pressable
+│   └── data/
+│       ├── categories.ts         # Category type + campus category list
+│       └── products.ts           # Product type + campus product list
+```
 
-## Learn more
+## TypeScript models
 
-To learn more about developing your project with Expo, look at the following resources:
+```ts
+// src/data/categories.ts
+export type Category = {
+  id: string;
+  name: string;
+  image: string;
+};
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+// src/data/products.ts
+export type Product = {
+  id: string;
+  categoryId: string; // refers to a real Category.id
+  name: string;
+  price: number;      // numeric; currency ₹ added in UI
+  quantity: string;   // pack size
+  image: string;
+};
+```
 
-## Join the community
+`product.categoryId` links products to their category so `category/[id]` shows only inventory for that category (`PRODUCTS.filter(p => p.categoryId === id)`). Every `categoryId` refers to a real `Category.id`; the "Books" category has no products and is used to exercise the empty-state UI.
 
-Join our community of developers creating universal apps.
+## Test scenarios
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+1. App opens on the Home tab: header (app name, tagline, campus location), search input, "Shop by Category" section all visible.
+2. Type in search: the input is controlled; a clear button appears only when nonempty; "Searching for: …" preview shows when `trim()` is nonempty (data is not filtered yet).
+3. Tap any category card: category detail opens with the right title and id-driven content.
+4. Tab bar (Home / Explore) stays available on tab screens; category detail lives in the root Stack and the header back button returns to Home.
+5. Open `/category/999` (or any unknown id): distinct "Category not found" view, no crash.
+6. Open a populated category: exactly that category's products show (two per row via FlatList, `numColumns={2}`, stable `keyExtractor` returning `item.id`).
+7. Tap ADD: alert names the correct product; no cart state, counters, or storage.
+8. Open "Books": `ListEmptyComponent` explains the valid category has zero products — distinct from the unknown-category view.
+9. List header shows category name and item count; cards stay readable on a phone viewport.
+10. `npx tsc --noEmit` passes; `npx expo lint` passes.
+
+## Screenshots
+
+Screenshots were captured from the Expo web build:
+
+| Screen | Screenshot |
+|---|---|
+| Home | ![Home](./screenshots/home.png) |
+| Category detail (Stationery) | ![Category](./screenshots/category-stationery.png) |
+| Empty category (Coming Soon) | ![Empty](./screenshots/category-empty.png) |
+| Unknown category | ![Not found](./screenshots/category-unknown-debug.png) |
+
+To regenerate: `npx expo start --web`, open the dev server, navigate each route, and save screenshots into `./screenshots/`.
+
+## Running
+
+```bash
+npm install        # or: bun install
+npx expo start     # or: bunx expo start
+npx tsc --noEmit   # typecheck
+npx expo lint      # lint
+```
+
+Tags: `assignment-1` … `assignment-5` on `main`.

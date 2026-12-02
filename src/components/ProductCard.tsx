@@ -1,115 +1,135 @@
-import { useState } from "react";
+
 import {
-  StyleSheet,
-  Text,
+  Alert,
   View,
+  Text,
   Image,
   Pressable,
-  TouchableOpacity,
+  StyleSheet,
 } from "react-native";
+
+import { FONTS } from "@/constants";
 import { Product } from "@/data/products";
 
-type Props = {
+type ProductCardProps = {
   product: Product;
   onAdd: (product: Product) => void;
 };
 
-export default function ProductCard({ product, onAdd }: Props) {
-  const [imageFailed, setImageFailed] = useState(false);
+export default function ProductCard({
+  product,
+  onAdd,
+}: ProductCardProps) {
+  const handleAdd = () => {
+    Alert.alert(
+      "Added to cart",
+      `${product.name} (${product.quantity}) — cart is coming soon`,
+      [{ text: "OK" }]
+    );
+    onAdd(product);
+  };
 
   return (
     <View style={styles.card}>
-      <View style={styles.imageWrapper}>
-        {imageFailed ? (
-          <View style={styles.fallback}>
-            <Text style={styles.fallbackText}>📦</Text>
-          </View>
-        ) : (
-          <Image
-            source={{ uri: product.image }}
-            style={styles.image}
-            onError={() => setImageFailed(true)}
-          />
-        )}
+      <View style={styles.imageContainer}>
+        <Image
+          source={{ uri: product.image }}
+          style={styles.productImage}
+          resizeMode="contain"
+        />
       </View>
-      <Text style={styles.name} numberOfLines={2}>
-        {product.name}
-      </Text>
-      <Text style={styles.quantity}>{product.quantity}</Text>
-      <Text style={styles.price}>₹{product.price}</Text>
-      <TouchableOpacity
-        style={styles.addButton}
-        onPress={() => onAdd(product)}
-        accessibilityLabel={`Add ${product.name} to cart`}
-      >
-        <Text style={styles.addText}>ADD</Text>
-      </TouchableOpacity>
+
+      <View style={styles.details}>
+        <Text style={styles.productName} numberOfLines={2}>
+          {product.name}
+        </Text>
+
+        <Text style={styles.quantity}>
+          {product.quantity}
+        </Text>
+
+        <Text style={styles.price}>
+          ₹{product.price}
+        </Text>
+
+        <Pressable
+          style={styles.addButton}
+          onPress={handleAdd}
+        >
+          <Text style={styles.addButtonText}>ADD</Text>
+        </Pressable>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   card: {
+    flex: 1,
     backgroundColor: "#FFFFFF",
+    borderRadius: 18,
+    overflow: "hidden",
     borderWidth: 1,
-    borderColor: "#E4DFF7",
+    borderColor: "#F0ECF6",
+    shadowColor: "#37234D",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.07,
+    shadowRadius: 7,
+    elevation: 3,
+  },
+
+  imageContainer: {
+    height: 165,
+    backgroundColor: "#F7F5FA",
+    justifyContent: "center",
+    alignItems: "center",
+    margin: 5,
     borderRadius: 14,
-    padding: 12,
-    gap: 8,
-    alignItems: "center",
   },
-  imageWrapper: {
-    width: 120,
-    height: 120,
-    borderRadius: 12,
-    backgroundColor: "#F3EEFB",
-    alignItems: "center",
-    justifyContent: "center",
+
+  productImage: {
+    width: "92%",
+    height: "92%",
   },
-  image: {
-    width: 120,
-    height: 120,
-    borderRadius: 12,
+
+  details: {
+    paddingHorizontal: 10,
+    paddingTop: 4,
+    paddingBottom: 12,
   },
-  fallback: {
-    width: 120,
-    height: 120,
-    borderRadius: 12,
-    backgroundColor: "#E4DFF7",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  fallbackText: {
-    fontSize: 40,
-  },
-  name: {
+
+  productName: {
+    fontFamily: FONTS.semiBold,
     fontSize: 14,
-    fontWeight: "600",
-    color: "#1F1B33",
-    textAlign: "center",
-    lineHeight: 20,
+    lineHeight: 19,
+    color: "#17152F",
   },
+
   quantity: {
+    fontFamily: FONTS.regular,
     fontSize: 12,
     color: "#6B657C",
-    textAlign: "center",
+    marginTop: 3,
   },
+
   price: {
-    fontSize: 16,
-    fontWeight: "800",
-    color: "#1F1B33",
-    marginTop: 4,
+    fontFamily: FONTS.black,
+    fontSize: 17,
+    color: "#17152F",
+    marginTop: 3,
   },
+
   addButton: {
-    marginTop: 6,
-    backgroundColor: "#5B21B6",
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
+    marginTop: 10,
+    backgroundColor: "#6D28D9",
+    borderRadius: 10,
+    paddingVertical: 7,
+    alignItems: "center",
   },
-  addText: {
+
+  addButtonText: {
+    fontFamily: FONTS.bold,
     fontSize: 14,
-    fontWeight: "700",
     color: "#FFFFFF",
   },
 });

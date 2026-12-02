@@ -1,80 +1,89 @@
-import { useState } from "react";
-import {
-  StyleSheet,
-  Text,
-  View,
-  Image,
-  Pressable,
-} from "react-native";
-import { Category } from "@/data/categories";
 
-type Props = {
+import {
+  View,
+  Text,
+  Image,
+  TouchableOpacity,
+  StyleSheet,
+} from "react-native";
+
+import { COLORS, FONTS, FONT_SIZE } from "@/constants";
+import { CATEGORIES } from "@/data/categories";
+
+type Category = (typeof CATEGORIES)[number];
+
+type CategoryCardProps = {
   category: Category;
+  width: number;
   onPress: (category: Category) => void;
-  width?: number;
 };
 
-export default function CategoryCard({ category, onPress }: Props) {
-  const [imageFailed, setImageFailed] = useState(false);
-
+export default function CategoryCard({
+  category,
+  width,
+  onPress,
+}: CategoryCardProps) {
   return (
-    <Pressable
-      style={[styles.card, width && { width }]}
+    <TouchableOpacity
+      activeOpacity={0.8}
       onPress={() => onPress(category)}
-      accessibilityLabel={category.name}
-      role="button"
+      style={[
+        styles.card,
+        {
+          width,
+          backgroundColor: category.backgroundColor,
+        },
+      ]}
     >
-      {imageFailed ? (
-        <View style={styles.fallback}>
-          <Text style={styles.fallbackText}>📦</Text>
-        </View>
-      ) : (
+      {/* CATEGORY IMAGE */}
+      <View style={styles.imageContainer}>
         <Image
-          source={{ uri: category.image }}
-          style={styles.image}
-          onError={() => setImageFailed(true)}
+          source={category.image}
+          style={styles.categoryImage}
+          resizeMode="contain"
         />
-      )}
-      <Text style={styles.name} numberOfLines={2}>
+      </View>
+
+      {/* CATEGORY NAME */}
+      <Text
+        style={styles.categoryName}
+        numberOfLines={2}
+      >
         {category.name}
       </Text>
-    </Pressable>
+    </TouchableOpacity>
   );
 }
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: "#FFFFFF",
-    borderWidth: 1,
-    borderColor: "#E4DFF7",
-    borderRadius: 14,
-    alignItems: "center",
-    paddingVertical: 10,
-    paddingHorizontal: 8,
-    gap: 8,
-  },
-  image: {
-    width: 92,
-    height: 92,
-    borderRadius: 10,
-    backgroundColor: "#F3EEFB",
-  },
-  fallback: {
-    width: 92,
-    height: 92,
-    borderRadius: 10,
-    backgroundColor: "#E4DFF7",
+    height: 112,
+    borderRadius: 18,
     alignItems: "center",
     justifyContent: "center",
+    paddingHorizontal: 5,
+    paddingVertical: 8,
+    overflow: "hidden",
   },
-  fallbackText: {
-    fontSize: 34,
+
+  imageContainer: {
+    width: "100%",
+    height: 70,
+    justifyContent: "center",
+    alignItems: "center",
   },
-  name: {
-    fontSize: 14,
-    fontWeight: "600",
-    color: "#1F1B33",
+
+  categoryImage: {
+    width: "85%",
+    height: "100%",
+  },
+
+  categoryName: {
+    fontFamily: FONTS.bold,
+    fontSize: FONT_SIZE.sm,
+    color: COLORS.textPrimary,
     textAlign: "center",
-    lineHeight: 20,
+    lineHeight: 16,
+    marginTop: 3,
   },
 });

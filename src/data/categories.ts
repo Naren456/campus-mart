@@ -4,33 +4,42 @@ export type Category = {
   image: string;
 };
 
-export const CATEGORIES: Category[] = [
+
+export const CATEGORIES = [
   {
     id: "stationery",
     name: "Stationery",
-    image:
-      "https://placehold.co/150x150/5B21B6/FFFFFF?text=Stationery&font=roboto",
+    image: require("@/assets/category/stationery.png"),
+    backgroundColor: "#EEE4FF",
   },
   {
     id: "snacks",
     name: "Snacks",
-    image: "https://placehold.co/150x150/D97706/FFFFFF?text=Snacks&font=roboto",
+    image: require("@/assets/category/snacks.png"),
+    backgroundColor: "#FFECE8",
   },
   {
     id: "study-gear",
     name: "Study Gear",
-    image:
-      "https://placehold.co/150x150/059669/FFFFFF?text=Study+Gear&font=roboto",
+    image: require("@/assets/category/study-gear.png"),
+    backgroundColor: "#E5F3F1",
   },
   {
     id: "bottles",
     name: "Bottles",
-    image: "https://placehold.co/150x150/2563EB/FFFFFF?text=Bottles&font=roboto",
+    image: require("@/assets/category/bottles.png"),
+    backgroundColor: "#F9E7F5",
   },
   {
     id: "room-essentials",
     name: "Room Essentials",
-    image:
-      "https://placehold.co/150x150/7C3AED/FFFFFF?text=Room+Essentials&font=roboto",
+    image: require("@/assets/category/room-essentials.png"),
+    backgroundColor: "#FFF0DF",
+  },
+  {
+    id: "books",
+    name: "Books",
+    image: require("@/assets/category/books.png"),
+    backgroundColor: "#E9EAFE",
   },
 ];

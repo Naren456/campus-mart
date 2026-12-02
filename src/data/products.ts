@@ -1,3 +1,4 @@
+
 export type Product = {
   id: string;
   categoryId: string;
@@ -8,6 +9,7 @@ export type Product = {
 };
 
 export const PRODUCTS: Product[] = [
+  // STATIONERY
   {
     id: "prod-notebook",
     categoryId: "stationery",
@@ -15,7 +17,7 @@ export const PRODUCTS: Product[] = [
     price: 120,
     quantity: "100 pages",
     image:
-      "https://placehold.co/180x180/5B21B6/FFFFFF?text=Notebook+Pack&font=roboto",
+      "https://i.etsystatic.com/15396874/r/il/5bddae/6230894089/il_794xN.6230894089_4prg.jpg",
   },
   {
     id: "prod-gel-pens",
@@ -24,7 +26,7 @@ export const PRODUCTS: Product[] = [
     price: 60,
     quantity: "5 pens",
     image:
-      "https://placehold.co/180x180/5B21B6/FFFFFF?text=Gel+Pens&font=roboto",
+      "https://casaideasco.vtexassets.com/arquivos/ids/427269/3216418000014_3.jpg?v=638818023447400000",
   },
   {
     id: "prod-sticky-notes",
@@ -33,8 +35,10 @@ export const PRODUCTS: Product[] = [
     price: 40,
     quantity: "3 pads",
     image:
-      "https://placehold.co/180x180/5B21B6/FFFFFF?text=Sticky+Notes&font=roboto",
+      "https://cdn.grofers.com/cdn-cgi/image/f%3Dauto%2Cfit%3Dscale-down%2Cq%3D70%2Cmetadata%3Dnone%2Cw%3D1080/da/cms-assets/cms/product/c85de3ce-757f-46ae-98ee-329e61eacdb0.png?bg_token=color.background.quaternary",
   },
+
+  // SNACKS
   {
     id: "prod-granola",
     categoryId: "snacks",
@@ -42,7 +46,7 @@ export const PRODUCTS: Product[] = [
     price: 90,
     quantity: "6 bars",
     image:
-      "https://placehold.co/180x180/D97706/FFFFFF?text=Granola+Bars&font=roboto",
+      "https://eu.madegoodfoods.com/cdn/shop/files/01_MixedBerry_ENG_1080x.jpg?v=1708988926",
   },
   {
     id: "prod-chickpeas",
@@ -51,7 +55,7 @@ export const PRODUCTS: Product[] = [
     price: 50,
     quantity: "200 g",
     image:
-      "https://placehold.co/180x180/D97706/FFFFFF?text=Chickpeas&font=roboto",
+      "https://www.harvestmanitoba.ca/wp-content/uploads/2021/09/Harvest-Healthy-Hamper-Meals-2.pdf",
   },
   {
     id: "prod-noodles",
@@ -60,8 +64,10 @@ export const PRODUCTS: Product[] = [
     price: 35,
     quantity: "1 cup",
     image:
-      "https://placehold.co/180x180/D97706/FFFFFF?text=Noodles+Cup&font=roboto",
+      "https://img06.weeecdn.com/description/image/052/098/1B83151BD04E8346.png",
   },
+
+  // STUDY GEAR
   {
     id: "prod-desk-organizer",
     categoryId: "study-gear",
@@ -69,7 +75,7 @@ export const PRODUCTS: Product[] = [
     price: 299,
     quantity: "1 piece",
     image:
-      "https://placehold.co/180x180/059669/FFFFFF?text=Desk+Organizer&font=roboto",
+      "https://www.blueginkgoshop.com/cdn/shop/files/DO_MainWhite.png?v=1776671911",
   },
   {
     id: "prod-table-lamp",
@@ -78,8 +84,10 @@ export const PRODUCTS: Product[] = [
     price: 599,
     quantity: "1 piece",
     image:
-      "https://placehold.co/180x180/059669/FFFFFF?text=Table+Lamp&font=roboto",
+      "https://digitalcontent.api.tesco.com/v2/media/marketplace/9a6c2c66-5423-4e09-a214-d41dd51d4bd5/22127424a2d648dd8d27e00ced0a3df0_866445197.jpeg?h=960&w=960",
   },
+
+  // BOTTLES
   {
     id: "prod-steel-bottle",
     categoryId: "bottles",
@@ -87,7 +95,7 @@ export const PRODUCTS: Product[] = [
     price: 349,
     quantity: "750 ml",
     image:
-      "https://placehold.co/180x180/2563EB/FFFFFF?text=Steel+Bottle&font=roboto",
+      "https://stationsense.co.za/cdn/shop/files/2F13C377-B94F-46A6-972B-8669E046F62C.jpg?v=1747306496",
   },
   {
     id: "prod-sipper",
@@ -96,8 +104,10 @@ export const PRODUCTS: Product[] = [
     price: 249,
     quantity: "500 ml",
     image:
-      "https://placehold.co/180x180/2563EB/FFFFFF?text=Sipper&font=roboto",
+      "https://groceries.morrisons.com/images-v3/4b85987b-1398-4173-a0c1-3546047c9d74/162a19e4-2665-4647-8c61-8b3c94e86b86/1280x1280.jpg",
   },
+
+  // ROOM ESSENTIALS
   {
     id: "prod-extension-board",
     categoryId: "room-essentials",
@@ -105,7 +115,7 @@ export const PRODUCTS: Product[] = [
     price: 449,
     quantity: "1 piece",
     image:
-      "https://placehold.co/180x180/7C3AED/FFFFFF?text=Extension+Board&font=roboto",
+      "https://cdn.grofers.com/da/cms-assets/cms/product/b2c3e0fe-2a03-4fd0-aa04-6a835b8ea45e.jpg",
   },
   {
     id: "prod-laundry-basket",
@@ -114,6 +124,6 @@ export const PRODUCTS: Product[] = [
     price: 399,
     quantity: "1 piece",
     image:
-      "https://placehold.co/180x180/7C3AED/FFFFFF?text=Laundry+Basket&font=roboto",
+      "https://www.woodies.ie/media/catalog/product/cache/8d4d2075b1a30681853bef5bdc41b164/1/0/1080677_20260123_100039_242022_bf708942.jpg",
   },
 ];
