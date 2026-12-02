@@ -101,7 +101,7 @@ Screenshots were captured from the Expo web build:
 |---|---|
 | Home | ![Home](./screenshots/home.png) |
 | Category detail (Stationery) | ![Category](./screenshots/category-stationery.png) |
-| Empty category (Coming Soon) | ![Empty](./screenshots/category-empty.png) |
+| Empty category (Books) | ![Empty](./screenshots/category-empty.png) |
 | Unknown category | ![Not found](./screenshots/category-unknown-debug.png) |
 
 To regenerate: `npx expo start --web`, open the dev server, navigate each route, and save screenshots into `./screenshots/`.
@@ -116,4 +116,3 @@ npx expo lint      # lint
 ```
 
 Tags: `assignment-1` … `assignment-5` on `main`.
-# campus-mart
