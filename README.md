@@ -95,11 +95,12 @@ export type Product = {
 
 ## Screenshots
 
-Screenshots were captured from the Expo web build:
+Screenshots were captured from the EAS iOS simulator:
 
 | Screen | Screenshot |
 |---|---|
-| Home | ![Home](./screenshots/home.png) |
+| Home (location permission allowed) | ![Home](./screenshots/home-screen-allowed.png) |
+| Home screen / app icon | ![Home icon](./screenshots/home-screen-app-icon.png) |
 | Category detail (Stationery) | ![Category](./screenshots/category-stationery.png) |
 | Empty category (Books) | ![Empty](./screenshots/category-empty.png) |
 | Unknown category | ![Not found](./screenshots/category-unknown-debug.png) |
