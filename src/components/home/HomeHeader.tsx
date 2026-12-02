@@ -1,25 +1,95 @@
+import { useEffect, useState } from "react";
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  ActivityIndicator,
+  Image,
+} from "react-native";
 
-import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import * as Location from "expo-location";
+
 import { COLORS, FONTS, FONT_SIZE } from "@/constants";
 
 export default function HomeHeader() {
+  const [currentLocation, setCurrentLocation] = useState(
+    "Detecting location...",
+  );
+  const [loading, setLoading] = useState(true);
+
+  const getCurrentLocation = async () => {
+    try {
+      setLoading(true);
+
+      // Request foreground location permission
+      const { status } = await Location.requestForegroundPermissionsAsync();
+
+      if (status !== "granted") {
+        setCurrentLocation("Location unavailable");
+        return;
+      }
+
+      // Get device coordinates
+      const location = await Location.getCurrentPositionAsync({
+        accuracy: Location.Accuracy.Balanced,
+      });
+
+      // Convert coordinates into a readable address
+      const addresses = await Location.reverseGeocodeAsync({
+        latitude: location.coords.latitude,
+        longitude: location.coords.longitude,
+      });
+
+      if (addresses.length > 0) {
+        const address = addresses[0];
+
+        const place =
+          address.district ||
+          address.city ||
+          address.subregion ||
+          address.region;
+
+        setCurrentLocation(place || "Current location");
+      } else {
+        setCurrentLocation("Current location");
+      }
+    } catch (error) {
+      console.log("Location error:", error);
+      setCurrentLocation("Location unavailable");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    getCurrentLocation();
+  }, []);
+
   return (
     <View style={styles.header}>
       <View style={styles.headerTop}>
         <View style={styles.brandContainer}>
           <View style={styles.logo}>
-            <Ionicons
-              name="bag-handle"
-              size={21}
-              color={COLORS.textWhite}
+
+            <Image
+              source={require("@/assets/images/adaptive-icon.png")}
+              style={{
+                width: 80,
+                height: 80,
+                resizeMode: "contain",
+              }}
             />
           </View>
 
-          <Text style={styles.brandText}>
-            Campus<Text style={styles.brandHighlight}>Mart</Text>
-          </Text>
-          <Text style={styles.tagline}>Ready for your next class</Text>
+          <View style={styles.brandInfo}>
+            <Text style={styles.brandText}>
+              Campus<Text style={styles.brandHighlight}>Mart</Text>
+            </Text>
+
+            <Text style={styles.tagline}>Ready for your next shopping..</Text>
+          </View>
         </View>
 
         <TouchableOpacity
@@ -35,14 +105,24 @@ export default function HomeHeader() {
         </TouchableOpacity>
       </View>
 
-      <View style={styles.locationBadge}>
-        <Ionicons
-          name="location"
-          size={13}
-          color={COLORS.primary}
-        />
-        <Text style={styles.locationText}>Main Campus</Text>
-      </View>
+      {/* CURRENT LOCATION */}
+      <TouchableOpacity
+        style={styles.locationBadge}
+        onPress={getCurrentLocation}
+        activeOpacity={0.7}
+      >
+        {loading ? (
+          <ActivityIndicator size="small" color={COLORS.primary} />
+        ) : (
+          <Ionicons name="location" size={16} color={COLORS.primary} />
+        )}
+
+        <Text style={styles.locationText} numberOfLines={1}>
+          {currentLocation}
+        </Text>
+
+        <Ionicons name="chevron-down" size={13} color={COLORS.primary} />
+      </TouchableOpacity>
     </View>
   );
 }
@@ -52,59 +132,72 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 15,
   },
+
   headerTop: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
   },
+
   brandContainer: {
     flexDirection: "row",
     alignItems: "center",
     gap: 9,
   },
+
+  brandInfo: {
+    flexDirection: "column",
+    justifyContent: "center",
+  },
+
   logo: {
-    width: 33,
-    height: 33,
+    width: 50,
+    height: 50,
     borderRadius: 10,
     backgroundColor: COLORS.primary,
     justifyContent: "center",
     alignItems: "center",
   },
+
   brandText: {
     fontFamily: FONTS.black,
     fontSize: 23,
     color: COLORS.textPrimary,
     letterSpacing: -1,
-    fontWeight: "900",
     includeFontPadding: false,
   },
+
   brandHighlight: {
     color: COLORS.primary,
   },
+
   tagline: {
     fontFamily: FONTS.medium,
-    fontSize: FONT_SIZE.xs + 1,
+    fontSize: 12,
     color: COLORS.textSecondary,
     marginTop: 2,
   },
+
   notificationButton: {
     padding: 5,
   },
+
   locationBadge: {
     alignSelf: "flex-start",
     flexDirection: "row",
     alignItems: "center",
-    gap: 5,
+    gap: 6,
     backgroundColor: COLORS.primaryLight,
     paddingHorizontal: 10,
-    paddingVertical: 6,
+    paddingVertical: 7,
     borderRadius: 20,
     marginTop: 14,
   },
+
   locationText: {
     fontFamily: FONTS.semiBold,
     color: "#38245C",
     fontSize: FONT_SIZE.xs + 1,
-    fontWeight:900,
+    fontWeight: 900,
   },
 });
